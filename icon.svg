@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PassFort">
+  <rect width="128" height="128" rx="24" fill="#163832"/>
+  <path fill="#f7f2e8" d="M39 61h50a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H39a8 8 0 0 1-8-8V69a8 8 0 0 1 8-8Z"/>
+  <path fill="none" stroke="#f7f2e8" stroke-linecap="round" stroke-width="12" d="M45 61V47a19 19 0 0 1 38 0v14"/>
+  <circle cx="64" cy="82" r="7" fill="#d97732"/>
+  <path fill="none" stroke="#d97732" stroke-linecap="round" stroke-width="8" d="M64 88v7"/>
+</svg>
