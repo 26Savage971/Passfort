@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#163832">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PassFort">
+    <meta name="description" content="Generateur de mot de passe compatible iOS.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <title>PassFort</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="generator" aria-labelledby="app-title">
+        <div class="brand-row">
+          <img class="brand-icon" src="icon.svg" width="48" height="48" alt="">
+          <div>
+            <h1 id="app-title">PassFort</h1>
+            <p>Mots de passe solides, generes sur ton appareil.</p>
+          </div>
+        </div>
+
+        <div class="password-panel">
+          <label class="sr-only" for="password-output">Mot de passe genere</label>
+          <textarea id="password-output" readonly rows="3" spellcheck="false"></textarea>
+          <div class="quick-actions" aria-label="Actions rapides">
+            <button class="icon-button" id="toggle-visibility" type="button" aria-label="Masquer le mot de passe" title="Masquer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+            <button class="icon-button" id="copy-password" type="button" aria-label="Copier le mot de passe" title="Copier">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+                <path d="M5 15V7a2 2 0 0 1 2-2h8"></path>
+              </svg>
+            </button>
+            <button class="icon-button primary-icon" id="regenerate-password" type="button" aria-label="Generer un nouveau mot de passe" title="Generer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 1-15.5 6.2"></path>
+                <path d="M3 12A9 9 0 0 1 18.5 5.8"></path>
+                <path d="M18.5 2.5v3.3h-3.3"></path>
+                <path d="M5.5 21.5v-3.3h3.3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="strength-area" aria-live="polite">
+          <div class="strength-meter" aria-hidden="true">
+            <span id="strength-bar"></span>
+          </div>
+          <div class="strength-copy">
+            <strong id="strength-label">Solide</strong>
+            <span id="entropy-label">0 bits</span>
+          </div>
+        </div>
+
+        <form class="controls" id="password-form">
+          <div class="control-block">
+            <div class="control-header">
+              <label for="length-range">Longueur</label>
+              <output id="length-value" for="length-range">16</output>
+            </div>
+            <div class="length-row">
+              <input id="length-range" name="length" type="range" min="8" max="64" value="18">
+              <input id="length-number" type="number" min="8" max="64" value="18" inputmode="numeric" aria-label="Longueur en caracteres">
+            </div>
+          </div>
+
+          <fieldset class="option-grid">
+            <legend>Caracteres</legend>
+            <label class="switch-row">
+              <input type="checkbox" name="lowercase" checked>
+              <span>a-z</span>
+              <strong>Minuscules</strong>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" name="uppercase" checked>
+              <span>A-Z</span>
+              <strong>Majuscules</strong>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" name="numbers" checked>
+              <span>0-9</span>
+              <strong>Chiffres</strong>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" name="symbols" checked>
+              <span>#?!</span>
+              <strong>Symboles</strong>
+            </label>
+          </fieldset>
+
+          <div class="toggle-stack">
+            <label class="toggle-line">
+              <input type="checkbox" name="avoidAmbiguous" checked>
+              <span>Eviter les caracteres ambigus</span>
+            </label>
+            <label class="toggle-line">
+              <input type="checkbox" name="guaranteeAll" checked>
+              <span>Inclure chaque type selectionne</span>
+            </label>
+          </div>
+        </form>
+
+        <p class="status-line" id="status-line" aria-live="polite">Pret.</p>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

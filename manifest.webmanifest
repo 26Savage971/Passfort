@@ -1,0 +1,17 @@
+{
+  "name": "PassFort",
+  "short_name": "PassFort",
+  "description": "Generateur de mot de passe simple, compatible iOS.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef3ee",
+  "theme_color": "#163832",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
